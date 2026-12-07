@@ -130,6 +130,10 @@
           });
         })
         .then(function () {
+          // Record the request as a lead in Google Analytics, when the GA4 tag is on the page.
+          if (typeof gtag === "function") {
+            gtag("event", "generate_lead", { form_name: "consultation" });
+          }
           form.reset();
           show("success", "Thank you for reaching out. We’ll be in touch soon to schedule a thoughtful conversation about your organization’s needs.");
         })

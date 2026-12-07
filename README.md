@@ -12,9 +12,18 @@ Website for **Carroll Consulting**, a strategic people advisory firm for growing
 | `insights.html` | Insights | "The Carroll Consulting Brief" featured and archive article listing |
 | `contact.html` | Contact | Advisory consultation request form and what to expect |
 
-Shared styles live in `styles.css`. Every page links to it, so update colors and typography there.
+Shared styles live in `css/styles.css`. Every page links to it, so update colors and typography there.
 
 Shared behaviour lives in `js/site.js` (loaded with `defer` on every page): the mobile menu toggle and the contact form's sending/success/error states. The site works without JavaScript except for the mobile menu; footer links remain available.
+
+## URLs and SEO
+
+Pages are served without `.html` (`/services`, `/about`, `/insights`, `/contact`) through `cleanUrls` in `vercel.json`, which also permanently redirects the old `/pages/*.html` addresses. All internal links and asset paths start with `/`.
+
+- Every page has a canonical tag, Open Graph tags and an entry in `sitemap.xml`. Add all three when you publish a new page.
+- `robots.txt` points crawlers at the sitemap. `404.html` is the not-found page.
+- Structured data: `ProfessionalService` and `WebSite` on the home page, `Person` (Imani Carroll) on About.
+- The contact form sends a GA4 `generate_lead` event once the GA4 tag is added to the pages.
 
 ## Running locally
 
