@@ -4,28 +4,13 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/index.html",
-      "destination": "/",
+      "source": "/pages/:page(services|about|insights|contact)",
+      "destination": "/:page",
       "permanent": true
     },
     {
-      "source": "/pages/services.html",
-      "destination": "/services",
-      "permanent": true
-    },
-    {
-      "source": "/pages/about.html",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/pages/insights.html",
-      "destination": "/insights",
-      "permanent": true
-    },
-    {
-      "source": "/pages/contact.html",
-      "destination": "/contact",
+      "source": "/pages/:page(services|about|insights|contact).html",
+      "destination": "/:page",
       "permanent": true
     }
   ]
